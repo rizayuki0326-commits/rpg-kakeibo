@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ちょきんクエスト">
-  <link rel="apple-touch-icon" href="./icon.png">
-  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.jpg?v=2">
+  <link rel="icon" type="image/jpeg" href="./icon.jpg?v=2">
   <title>ちょきんクエスト</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -17,9 +17,10 @@
       --win-top: #1d4ed8;
       --win-bot: #0b1e59;
       --border: #f8fafc;
-      --hp-green: #22c55e;
-      --hp-yellow: #eab308;
-      --hp-red: #ef4444;
+      --hp-great: #22c55e;
+      --hp-good: #38bdf8;
+      --hp-pinch: #f97316;
+      --hp-dead: #ef4444;
       --gold: #facc15;
     }
 
@@ -41,16 +42,16 @@
 
     .header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 12px; border-bottom: 2px solid #334155; background: #0b0d1c; font-size: 13px;
+      padding: 8px 10px; border-bottom: 2px solid #334155; background: #0b0d1c; font-size: 12px;
     }
-    .month-nav { display: flex; align-items: center; gap: 6px; }
+    .month-nav { display: flex; align-items: center; gap: 5px; }
     .month-btn {
       background: #1e293b; color: #fff; border: 1px solid #475569;
       border-radius: 4px; padding: 2px 7px; font-family: inherit; cursor: pointer;
     }
     .sync-badge {
-      font-size: 11px; padding: 2px 8px; border-radius: 4px;
-      background: #1e293b; color: #94a3b8;
+      font-size: 10px; padding: 2px 7px; border-radius: 4px;
+      background: #1e293b; color: #94a3b8; white-space: nowrap;
     }
     .sync-badge.syncing { background: #854d0e; color: #fef08a; animation: blink 0.8s infinite; }
 
@@ -69,43 +70,50 @@
     }
 
     .stage {
-      position: relative; height: 165px; border: 3px solid var(--border);
+      position: relative; height: 150px; border: 3px solid var(--border);
       border-radius: 6px; margin-bottom: 12px;
-      background: radial-gradient(circle at 50% 35%, #2e3b6e 0%, #11162b 75%);
+      background: radial-gradient(circle at 50% 45%, #2e3b6e 0%, #11162b 80%);
       overflow: hidden; display: flex; flex-direction: column;
       align-items: center; justify-content: center;
     }
-    .stage.state-pinch { box-shadow: inset 0 0 24px rgba(239, 68, 68, 0.85); border-color: #f87171; }
-    .stage.state-dead { background: radial-gradient(circle at 50% 35%, #3b1d2e 0%, #14090e 75%); }
-    .stage.state-settlement { background: radial-gradient(circle at 50% 35%, #581c87 0%, #170a26 75%); border-color: var(--gold); }
+    .stage.state-pinch { box-shadow: inset 0 0 24px rgba(249, 115, 22, 0.85); border-color: #fb923c; }
+    .stage.state-dead { background: radial-gradient(circle at 50% 45%, #3b1d2e 0%, #14090e 80%); border-color: #ef4444; }
+    .stage.state-settlement { background: radial-gradient(circle at 50% 45%, #581c87 0%, #170a26 80%); border-color: var(--gold); }
 
-    .stage-floor {
-      position: absolute; bottom: 0; width: 100%; height: 32px;
-      background: repeating-linear-gradient(90deg, #334155 0 24px, #1e293b 24px 48px);
-      border-top: 3px solid #475569;
-    }
-    .hero-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
+    .hero-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
     .hero-sprite {
-      width: 96px; height: 96px; display: flex; align-items: center; justify-content: center;
+      width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;
       font-size: 48px; animation: bounceWalk 0.6s steps(2) infinite;
     }
     .hero-sprite canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-    .hero-sprite.dead { animation: none; filter: grayscale(100%) brightness(0.6); transform: rotate(90deg) translateX(10px); }
+    .hero-sprite.pinch { animation: bounceSlow 1.4s steps(2) infinite; }
+    .hero-sprite.dead { animation: none; }
 
     .float-text {
-      position: absolute; top: 20px; font-size: 24px; font-weight: bold;
+      position: absolute; top: 18px; font-size: 24px; font-weight: bold;
       text-shadow: 2px 2px 0 #000, -2px -2px 0 #000; z-index: 10; pointer-events: none;
       animation: floatUp 0.9s ease-out forwards;
     }
     .float-dmg { color: #f87171; }
     .float-heal { color: #4ade80; }
 
+    /* HPバー＋ピンチライン */
     .hp-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
     .hp-bar-bg {
-      width: 100%; height: 15px; background: #0f172a; border: 2px solid #fff;
-      border-radius: 3px; overflow: hidden; margin-bottom: 8px;
+      position: relative;
+      width: 100%; height: 18px; background: #0f172a; border: 2px solid #fff;
+      border-radius: 3px; overflow: hidden; margin-bottom: 4px;
     }
-    .hp-bar-fill { height: 100%; width: 100%; background: var(--hp-green); transition: width 0.35s ease, background-color 0.35s ease; }
+    .hp-bar-fill { height: 100%; width: 100%; background: var(--hp-great); transition: width 0.35s ease, background-color 0.35s ease; }
+    .pinch-line {
+      position: absolute; top: 0; bottom: 0; width: 3px;
+      background: #ef4444; box-shadow: 0 0 4px #000; z-index: 5;
+      pointer-events: none;
+    }
+    .pinch-caption {
+      font-size: 11px; color: #fca5a5; margin-bottom: 8px;
+      display: flex; justify-content: space-between;
+    }
 
     .mini-stats {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px;
@@ -136,7 +144,7 @@
     .btn-income  { background: linear-gradient(180deg, #16a34a, #166534); }
     .btn-primary { background: linear-gradient(180deg, #ca8a04, #854d0e); width: 100%; }
     .btn-mini {
-      width: auto; padding: 8px 11px; font-size: 14px; white-space: nowrap;
+      width: auto; padding: 8px 10px; font-size: 13px; white-space: nowrap;
       background: linear-gradient(180deg, #475569, #1e293b);
     }
 
@@ -160,12 +168,12 @@
 
     .party-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .member-card { text-align: center; padding: 10px 8px; margin-bottom: 0; }
-    .member-card.rank-good { border-color: #4ade80; }
-    .member-card.rank-warn { border-color: #facc15; }
-    .member-card.rank-pinch { border-color: #f87171; }
-    .member-card.rank-dead { border-color: #64748b; opacity: 0.75; }
+    .member-card.rank-great { border-color: var(--hp-great); }
+    .member-card.rank-good  { border-color: var(--hp-good); }
+    .member-card.rank-pinch { border-color: var(--hp-pinch); }
+    .member-card.rank-dead  { border-color: #64748b; opacity: 0.85; }
     .member-sprite {
-      width: 68px; height: 68px; margin: 4px auto;
+      width: 72px; height: 72px; margin: 4px auto;
       display: flex; align-items: center; justify-content: center;
     }
     .member-sprite canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
@@ -175,24 +183,24 @@
     .cat-bar-bg { width: 100%; height: 8px; background: #0f172a; border-radius: 2px; overflow: hidden; margin-top: 2px; }
     .cat-bar-fill { height: 100%; background: var(--gold); }
 
+    /* ボス戦（地面削除済み） */
     .boss-stage {
-      height: 195px; background: radial-gradient(circle at 50% 45%, #4c1d95 0%, #0f0720 80%);
+      height: 185px; background: radial-gradient(circle at 50% 45%, #4c1d95 0%, #0f0720 80%);
       border: 3px solid var(--border); border-radius: 6px; margin-bottom: 12px;
       display: flex; align-items: center; justify-content: space-around;
-      position: relative; overflow: hidden; padding: 0 10px 18px;
+      position: relative; overflow: hidden; padding: 0 10px 14px;
     }
-    .battle-actor {
-      width: 110px; height: 110px; display: flex; align-items: center; justify-content: center;
-      z-index: 2;
-    }
-    .battle-boss {
-      width: 145px; height: 145px; display: flex; align-items: center; justify-content: center;
-      z-index: 2; animation: bossFloat 2s ease-in-out infinite;
-    }
-    .battle-actor canvas, .battle-boss canvas {
-      width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;
-    }
+    .battle-actor { width: 105px; height: 105px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .battle-boss { width: 145px; height: 145px; display: flex; align-items: center; justify-content: center; z-index: 2; animation: bossFloat 2s ease-in-out infinite; }
+    .battle-actor canvas, .battle-boss canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
     .battle-log { height: 125px; overflow-y: auto; font-size: 13px; line-height: 1.6; }
+
+    /* 固定費内訳行 */
+    .fixed-item-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
+    .fixed-del-btn {
+      background: #991b1b; color: #fff; border: 1px solid #fca5a5;
+      border-radius: 4px; padding: 8px 10px; font-family: inherit; cursor: pointer;
+    }
 
     .bottom-nav {
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -208,6 +216,7 @@
     .nav-icon { font-size: 18px; }
 
     @keyframes bounceWalk { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes bounceSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
     @keyframes bossFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -225,7 +234,7 @@
     <header class="header">
       <div class="month-nav">
         <button class="month-btn" onclick="changeMonth(-1)">◀</button>
-        <span>⚔️ <strong id="hdrMonth">----</strong> (<span id="hdrDays">--</span>日)</span>
+        <span>⚔️ <strong id="hdrMonth">----</strong> <span id="hdrPeriod" style="color:#cbd5e1; font-size:11px;"></span></span>
         <button class="month-btn" onclick="changeMonth(1)">▶</button>
       </div>
       <div id="syncBadge" class="sync-badge">よみこみちゅう…</div>
@@ -238,20 +247,24 @@
         <div id="stageBox" class="stage">
           <div class="hero-wrap">
             <div id="heroSprite" class="hero-sprite">
-              <canvas id="homeHeroCanvas" width="96" height="96"></canvas>
+              <canvas id="homeHeroCanvas" width="100" height="100"></canvas>
             </div>
             <div id="heroStatusText" style="font-size:12px; color:#fef08a;">読み込み中…</div>
           </div>
-          <div class="stage-floor"></div>
         </div>
 
         <div class="rpg-box">
           <div class="hp-label">
-            <span id="weekHpLabel">こんしゅうの HP</span>
+            <span id="weekHpLabel">第1クールの HP</span>
             <span id="weekHpText">¥0 / ¥0</span>
           </div>
           <div class="hp-bar-bg">
             <div id="weekHpBar" class="hp-bar-fill"></div>
+            <div id="pinchLine" class="pinch-line" style="left: 25%;"></div>
+          </div>
+          <div class="pinch-caption">
+            <span id="pinchLineLabel">▲ 赤線: ピンチライン (貯金余剰 ¥0)</span>
+            <span id="spendableLeftLabel">使える残: ¥0</span>
           </div>
           <div class="mini-stats">
             <div>今月残り: <strong id="totalHpText" style="color:var(--gold)">¥0</strong></div>
@@ -297,8 +310,8 @@
       <!-- ② パーティ＆集計画面 -->
       <section id="screen-party" class="screen">
         <div class="rpg-box" style="font-size:12px;">
-          1〜28日は 1週間ごとに 4人のなかまが そだちます。<br>
-          29日〜月末は「決算期間」として最終調整！
+          開始日から7日ごとに4つのクール（4人の仲間）が育ちます。<br>
+          29日目〜サイクル終了日は「決算期間」です！
         </div>
         <div id="partyGrid" class="party-grid" style="margin-bottom:12px;"></div>
         <div id="settlementBox" class="rpg-box" style="border-color: var(--gold);"></div>
@@ -312,12 +325,11 @@
       <!-- ③ ボス戦画面 -->
       <section id="screen-boss" class="screen">
         <div id="bossStage" class="boss-stage">
-          <div class="battle-actor"><canvas id="battleHeroCanvas" width="110" height="110"></canvas></div>
+          <div class="battle-actor"><canvas id="battleHeroCanvas" width="105" height="105"></canvas></div>
           <div class="battle-boss"><canvas id="battleBossCanvas" width="145" height="145"></canvas></div>
           <div id="bossNameTag" style="position:absolute; bottom:6px; background:rgba(0,0,0,0.75); padding:2px 10px; border-radius:4px; font-size:12px; z-index:3;">
             ボス が まちかまえている！
           </div>
-          <div class="stage-floor"></div>
         </div>
 
         <div class="rpg-box">
@@ -342,11 +354,12 @@
       <section id="screen-settings" class="screen">
         <div class="rpg-box">
           <div style="font-size:15px; margin-bottom:10px;">⚙️ <span id="setMonthLabel">今月</span>の せってい</div>
+
+          <label style="font-size:12px;">ちょきんクエスト 開始日（給料日など：1〜28日）</label>
+          <select id="setStartDay" style="margin-bottom:10px;"></select>
+
           <label style="font-size:12px;">きゅうりょう (円)</label>
           <input type="number" id="setSalary" inputmode="numeric" style="margin-bottom:10px;">
-
-          <label style="font-size:12px;">こていひ (円)</label>
-          <input type="number" id="setFixed" inputmode="numeric" style="margin-bottom:10px;">
 
           <label style="font-size:12px;">ボスなんいど</label>
           <select id="setDiff" style="margin-bottom:10px;">
@@ -356,9 +369,18 @@
           </select>
 
           <label style="font-size:12px;">もくひょう ちょきんがく (円)</label>
-          <input type="number" id="setTarget" inputmode="numeric" style="margin-bottom:14px;">
+          <input type="number" id="setTarget" inputmode="numeric" style="margin-bottom:12px;">
 
-          <button class="rpg-btn btn-primary" onclick="saveSettings()">💾 せっていを ほぞんする</button>
+          <!-- 固定費の内訳管理 -->
+          <div style="border-top:1px dashed rgba(255,255,255,0.4); padding-top:10px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:13px;">🏠 固定費の内訳（合計: <strong id="fixedTotalDisplay" style="color:var(--gold)">¥0</strong>）</span>
+              <button type="button" class="rpg-btn btn-mini" style="background:#16a34a;" onclick="addFixedRow('', '')">＋項目追加</button>
+            </div>
+            <div id="fixedItemsContainer"></div>
+          </div>
+
+          <button class="rpg-btn btn-primary" onclick="saveSettings()">💾 せってい・固定費を ほぞんする</button>
         </div>
       </section>
 
@@ -386,22 +408,26 @@
     // ========================================================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzlCO641l1bhanmpG02pVIPw-X8t3ZD_fL7IeRdKBlfwQbLPFoK5syWqk_W8SeTehS8/exec';
 
-    // スプライトシート設定（3コマ自動切り抜き＆背景自動透過）
+    // スプライトシート設定（3コマ通常 ＋ 2コマピンチ/瀕死）
     const SPRITES = {
-      hero:    { src: './hero.png',    yTop: 0.21, yBot: 0.82, bg: 'white' },
-      warrior: { src: './warrior.png', yTop: 0.22, yBot: 0.78, bg: 'white' },
-      mage:    { src: './mage.png',    yTop: 0.14, yBot: 0.85, bg: 'white' },
-      priest:  { src: './priest.png',  yTop: 0.21, yBot: 0.84, bg: 'white' },
-      troll:   { src: './troll.png',   yTop: 0.32, yBot: 0.96, bg: 'white' },
-      dragon:  { src: './dragon.png',  yTop: 0.35, yBot: 0.96, bg: 'white' },
-      maou:    { src: './maou.jpeg',   yTop: 0.15, yBot: 0.75, bg: 'checker' }
+      hero:     { src: './hero.png',     cols: 3, yTop: 0.21, yBot: 0.82, bg: 'white' },
+      warrior:  { src: './warrior.png',  cols: 3, yTop: 0.22, yBot: 0.78, bg: 'white' },
+      mage:     { src: './mage.png',     cols: 3, yTop: 0.14, yBot: 0.85, bg: 'white' },
+      priest:   { src: './priest.png',   cols: 3, yTop: 0.21, yBot: 0.84, bg: 'white' },
+      hero2:    { src: './hero2.jpg',    cols: 2, yTop: 0.15, yBot: 0.83, bg: 'white' },
+      warrior2: { src: './warrior2.jpg', cols: 2, yTop: 0.04, yBot: 0.81, bg: 'white' },
+      mage2:    { src: './mage2.jpg',    cols: 2, yTop: 0.14, yBot: 0.82, bg: 'white' },
+      priest2:  { src: './priest2.jpg',  cols: 2, yTop: 0.14, yBot: 0.83, bg: 'white' },
+      troll:    { src: './troll.png',    cols: 3, yTop: 0.32, yBot: 0.96, bg: 'white' },
+      dragon:   { src: './dragon.png',   cols: 3, yTop: 0.35, yBot: 0.96, bg: 'white' },
+      maou:     { src: './maou.jpeg',    cols: 3, yTop: 0.15, yBot: 0.75, bg: 'checker' }
     };
 
     const JOBS = [
-      { week: 1, key: 'hero',    name: 'ゆうしゃ',     icon: '🗡️', range: '1〜7日' },
-      { week: 2, key: 'warrior', name: 'せんし',       icon: '🪓', range: '8〜14日' },
-      { week: 3, key: 'mage',    name: 'まほうつかい', icon: '🪄', range: '15〜21日' },
-      { week: 4, key: 'priest',  name: 'そうりょ',     icon: '✨', range: '22〜28日' }
+      { week: 1, key: 'hero',    name: 'ゆうしゃ',     icon: '🗡️' },
+      { week: 2, key: 'warrior', name: 'せんし',       icon: '🪓' },
+      { week: 3, key: 'mage',    name: 'まほうつかい', icon: '🪄' },
+      { week: 4, key: 'priest',  name: 'そうりょ',     icon: '✨' }
     ];
 
     const BOSS_INFO = {
@@ -410,7 +436,6 @@
       HARD:   { key: 'maou',   name: 'まおう',         icon: '👿' }
     };
 
-    // 読み込み済み＆背景透過済みフレームのキャッシュ
     const spriteCache = {};
 
     function loadSpriteFrames(key) {
@@ -422,19 +447,18 @@
         const img = new Image();
         img.onload = () => {
           const frames = [];
-          const fw = Math.floor(img.width / 3);
+          const cols = cfg.cols || 3;
+          const fw = Math.floor(img.width / cols);
           const sy = Math.floor(img.height * cfg.yTop);
           const sh = Math.floor(img.height * (cfg.yBot - cfg.yTop));
 
-          for (let i = 0; i < 3; i++) {
+          for (let i = 0; i < cols; i++) {
             const c = document.createElement('canvas');
             c.width = fw;
             c.height = sh;
             const ctx = c.getContext('2d');
             ctx.drawImage(img, i * fw, sy, fw, sh, 0, 0, fw, sh);
-            try {
-              removeBackground(ctx, fw, sh, cfg.bg);
-            } catch (e) { /* ローカルfile://起動時のフォールバック */ }
+            try { removeBackground(ctx, fw, sh, cfg.bg); } catch (e) {}
             frames.push(c);
           }
           spriteCache[key] = frames;
@@ -445,7 +469,6 @@
       });
     }
 
-    // 外周からのフラッドフィルで背景のみを綺麗に透過（キャラ内部の白は残す）
     function removeBackground(ctx, w, h, mode) {
       const imgData = ctx.getImageData(0, 0, w, h);
       const d = imgData.data;
@@ -455,22 +478,15 @@
       const isBg = (idx) => {
         const r = d[idx], g = d[idx+1], b = d[idx+2], a = d[idx+3];
         if (a < 20) return true;
-        if (mode === 'white') {
-          return r > 228 && g > 228 && b > 228;
-        }
-        if (mode === 'checker') {
-          const max = Math.max(r, g, b), min = Math.min(r, g, b);
-          return (max - min) < 18 && r >= 40 && r <= 140;
-        }
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        if (mode === 'white') return r > 218 && g > 218 && b > 218 && (max - min) < 28;
+        if (mode === 'checker') return (max - min) < 18 && r >= 40 && r <= 140;
         return false;
       };
 
       const pushIfBg = (x, y) => {
         const p = y * w + x;
-        if (!visited[p] && isBg(p * 4)) {
-          visited[p] = 1;
-          stack.push(p);
-        }
+        if (!visited[p] && isBg(p * 4)) { visited[p] = 1; stack.push(p); }
       };
 
       for (let x = 0; x < w; x++) { pushIfBg(x, 0); pushIfBg(x, h - 1); }
@@ -488,7 +504,6 @@
       ctx.putImageData(imgData, 0, 0);
     }
 
-    // 指定キャンバスに1コマ描画
     async function drawSpriteToCanvas(canvas, key, frameIndex = 0, fallbackEmoji = '🗡️') {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -508,7 +523,17 @@
       ctx.drawImage(f, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
     }
 
-    // 3コマ戦闘アニメーション再生（かまえ→ため→発動→かまえ）
+    // 状態に応じたキャラ画像を描画（絶好調/好調=通常、ピンチ=跪き、瀕死=うつ伏せ）
+    async function drawCharByRank(canvas, jobKey, rank, fallbackEmoji) {
+      if (rank === 'ピンチ') {
+        await drawSpriteToCanvas(canvas, jobKey + '2', 0, fallbackEmoji);
+      } else if (rank === '瀕死') {
+        await drawSpriteToCanvas(canvas, jobKey + '2', 1, fallbackEmoji);
+      } else {
+        await drawSpriteToCanvas(canvas, jobKey, 0, fallbackEmoji);
+      }
+    }
+
     async function playAttackAnim(canvas, key, fallbackEmoji) {
       await drawSpriteToCanvas(canvas, key, 1, fallbackEmoji);
       await sleep(220);
@@ -518,43 +543,62 @@
     }
 
     let appData = null;
-    let currentViewYm = getTodayYm();
+    let currentViewYm = null;
 
     window.addEventListener('DOMContentLoaded', () => {
+      // 開始日プルダウン(1〜28日)生成
+      const sdSel = document.getElementById('setStartDay');
+      for (let i = 1; i <= 28; i++) {
+        sdSel.innerHTML += `<option value="${i}">毎月 ${i}日 スタート</option>`;
+      }
       document.getElementById('inputDate').value = getTodayStr();
-      updateDatePreview();
-      // スプライトを裏で先読み
       Object.keys(SPRITES).forEach(k => loadSpriteFrames(k));
-      fetchData(currentViewYm);
+      fetchData('');
     });
 
     function getTodayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     }
-    function getTodayYm() { return getTodayStr().slice(0, 7); }
 
-    function getPeriodFromDateStr(dateStr) {
-      if (!dateStr) return 1;
-      const day = Number(dateStr.split('-')[2]);
-      if (day <= 7) return 1;
-      if (day <= 14) return 2;
-      if (day <= 21) return 3;
-      if (day <= 28) return 4;
-      return '決算';
+    // 開始日ベースで日付からクールを判定
+    function resolveDateLocal(dateStr, startDay) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      let cy = y, cm = m;
+      if (d < startDay) {
+        cm -= 1;
+        if (cm < 1) { cm = 12; cy -= 1; }
+      }
+      const start = new Date(cy, cm - 1, startDay);
+      const target = new Date(y, m - 1, d);
+      const diff = Math.round((target - start) / 86400000);
+      let period = '決算';
+      if (diff >= 0 && diff < 7) period = 1;
+      else if (diff >= 7 && diff < 14) period = 2;
+      else if (diff >= 14 && diff < 21) period = 3;
+      else if (diff >= 21 && diff < 28) period = 4;
+      return { cycleYm: `${cy}-${String(cm).padStart(2,'0')}`, period };
     }
 
     function updateDatePreview() {
       const dateStr = document.getElementById('inputDate').value;
-      const p = getPeriodFromDateStr(dateStr);
+      if (!dateStr) return;
+      const startDay = appData ? appData.startDay : 15;
+      const res = resolveDateLocal(dateStr, startDay);
       const preview = document.getElementById('datePreview');
-      if (p === '決算') {
-        preview.textContent = `⚖️ ${dateStr} → 決算期間（29日〜月末）に記録されます`;
+
+      if (res.period === '決算') {
+        const rangeTxt = appData ? appData.settlement.range : '29日目〜';
+        preview.textContent = `⚖️ ${dateStr} → 決算期間（${rangeTxt}）に記録されます`;
       } else {
-        const job = JOBS.find(j => j.week === p);
-        preview.textContent = `📅 ${dateStr} → 第${p}週「${job.name}」(${job.range}) に反映されます`;
+        const job = JOBS.find(j => j.week === res.period);
+        const pData = appData ? appData.party.find(p => p.week === res.period) : null;
+        const rangeTxt = pData ? pData.range : '';
+        preview.textContent = `📅 ${dateStr} → 第${res.period}クール「${job.name}」(${rangeTxt}) に反映`;
       }
-      if (appData) renderStageAndHp(p);
+      if (appData && res.cycleYm === appData.targetMonth) {
+        renderStageAndHp(res.period);
+      }
     }
 
     function setSyncStatus(text, isSyncing) {
@@ -564,6 +608,7 @@
     }
 
     function changeMonth(delta) {
+      if (!currentViewYm) return;
       const [y, m] = currentViewYm.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
       currentViewYm = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
@@ -577,10 +622,12 @@
       }
       setSyncStatus('よみこみちゅう…', true);
       try {
-        const res = await fetch(`${GAS_URL}?month=${encodeURIComponent(ym)}`);
+        const url = ym ? `${GAS_URL}?month=${encodeURIComponent(ym)}` : GAS_URL;
+        const res = await fetch(url);
         appData = await res.json();
         currentViewYm = appData.targetMonth;
         renderAll();
+        updateDatePreview();
         setSyncStatus('どうき かんりょう', false);
       } catch (e) {
         setSyncStatus('つうしん エラー', false);
@@ -599,13 +646,13 @@
         return;
       }
 
-      const period = getPeriodFromDateStr(dateStr);
-      const inputYm = dateStr.slice(0, 7);
+      const startDay = appData ? appData.startDay : 15;
+      const res = resolveDateLocal(dateStr, startDay);
+      const period = res.period;
 
-      // 3コマ演出＆ダメージ表示
       playStageEffect(type, amount, period);
 
-      if (appData && inputYm === appData.targetMonth) {
+      if (appData && res.cycleYm === appData.targetMonth) {
         const delta = type === '収入' ? amount : -amount;
         appData.remainingTotalHp += delta;
         if (period === '決算') {
@@ -615,9 +662,12 @@
           const member = appData.party.find(p => p.week === period);
           if (member) {
             member.remainingHp += delta;
-            member.hpRate = appData.weeklyBaseHp > 0
-              ? Math.round((member.remainingHp / appData.weeklyBaseHp) * 1000) / 10 : 0;
-            member.rank = calcRank(member.hpRate);
+            member.spendableRemaining = member.remainingHp - appData.weeklyReserve;
+            member.spendableRate = appData.weeklySpendable > 0
+              ? Math.round((member.spendableRemaining / appData.weeklySpendable) * 1000) / 10 : 100;
+            member.hpRate = appData.weeklyMaxHp > 0
+              ? Math.round((member.remainingHp / appData.weeklyMaxHp) * 1000) / 10 : 0;
+            member.rank = calcRank(member.remainingHp, appData.weeklyReserve, member.spendableRate);
           }
         }
         appData.recentLogs.unshift({
@@ -626,24 +676,23 @@
         renderAll();
       }
 
-      const payload = {
-        action: 'addLog', useDate: dateStr, type, category, amount, memo: memoEl.value
-      };
+      const payload = { action: 'addLog', useDate: dateStr, type, category, amount, memo: memoEl.value };
       amountEl.value = '';
       memoEl.value = '';
 
       setSyncStatus('きろくちゅう…', true);
       try {
-        const res = await fetch(GAS_URL, {
+        const resp = await fetch(GAS_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const json = await res.json();
+        const json = await resp.json();
         if (json.status === 'ok') {
           appData = json.data;
           currentViewYm = appData.targetMonth;
           renderAll();
+          updateDatePreview();
           setSyncStatus(`${appData.sheetName} にきろく済`, false);
         }
       } catch (e) {
@@ -687,12 +736,52 @@
       }
     }
 
+    // 固定費内訳UI操作
+    function renderFixedItems(items) {
+      const container = document.getElementById('fixedItemsContainer');
+      container.innerHTML = '';
+      if (!items || items.length === 0) {
+        addFixedRow('家賃・固定費', appData ? appData.fixedCost : 0);
+      } else {
+        items.forEach(it => addFixedRow(it.name, it.amount));
+      }
+      recalcFixedTotal();
+    }
+
+    function addFixedRow(name, amount) {
+      const container = document.getElementById('fixedItemsContainer');
+      const row = document.createElement('div');
+      row.className = 'fixed-item-row';
+      row.innerHTML = `
+        <input type="text" class="fx-name" placeholder="項目名 (例: 家賃)" value="${escapeHtml(name)}" style="width:52%; padding:7px;">
+        <input type="number" class="fx-amt" inputmode="numeric" placeholder="金額" value="${amount}" oninput="recalcFixedTotal()" style="width:36%; padding:7px;">
+        <button type="button" class="fixed-del-btn" onclick="this.parentElement.remove(); recalcFixedTotal();">×</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function recalcFixedTotal() {
+      let sum = 0;
+      document.querySelectorAll('.fx-amt').forEach(el => { sum += Number(el.value) || 0; });
+      document.getElementById('fixedTotalDisplay').textContent = `¥${sum.toLocaleString()}`;
+      return sum;
+    }
+
     async function saveSettings() {
+      const fixedItems = [];
+      document.querySelectorAll('.fixed-item-row').forEach(row => {
+        const name = row.querySelector('.fx-name').value.trim();
+        const amt = Number(row.querySelector('.fx-amt').value) || 0;
+        if (name !== '' || amt > 0) fixedItems.push({ name: name || '固定費', amount: amt });
+      });
+
       const payload = {
         action: 'updateSettings',
         targetMonth: currentViewYm,
+        startDay: Number(document.getElementById('setStartDay').value),
         salary: Number(document.getElementById('setSalary').value),
-        fixedCost: Number(document.getElementById('setFixed').value),
+        fixedCost: recalcFixedTotal(),
+        fixedItems: fixedItems,
         difficulty: document.getElementById('setDiff').value,
         targetSavings: Number(document.getElementById('setTarget').value)
       };
@@ -707,9 +796,11 @@
         const json = await res.json();
         if (json.status === 'ok') {
           appData = json.data;
+          currentViewYm = appData.targetMonth;
           renderAll();
+          updateDatePreview();
           setSyncStatus('ほぞん かんりょう', false);
-          alert(`${appData.sheetName} のせっていを ほぞん しました！`);
+          alert('せってい・固定費を ほぞん しました！');
         }
       } catch (e) {
         setSyncStatus('ほぞん エラー', false);
@@ -719,11 +810,12 @@
     function renderAll(selectCatName) {
       if (!appData) return;
 
-      document.getElementById('hdrMonth').textContent = appData.sheetName;
-      document.getElementById('hdrDays').textContent = appData.daysInMonth;
+      document.getElementById('hdrMonth').textContent = `${appData.sheetName}期`;
+      document.getElementById('hdrPeriod').textContent = `(${appData.periodLabel})`;
 
-      const selectedPeriod = getPeriodFromDateStr(document.getElementById('inputDate').value);
-      renderStageAndHp(selectedPeriod);
+      const dateStr = document.getElementById('inputDate').value || getTodayStr();
+      const res = resolveDateLocal(dateStr, appData.startDay);
+      renderStageAndHp(res.cycleYm === appData.targetMonth ? res.period : 1);
 
       document.getElementById('totalHpText').textContent = `¥${appData.remainingTotalHp.toLocaleString()}`;
       document.getElementById('rateText').textContent = `${appData.achievementRate}%`;
@@ -737,7 +829,7 @@
       if (appData.recentLogs && appData.recentLogs.length > 0) {
         logList.innerHTML = appData.recentLogs.map(l => {
           const shortDate = l.useDate ? l.useDate.slice(5).replace('-', '/') : '';
-          const pTag = l.period === '決算' ? '決算' : `W${l.period}`;
+          const pTag = l.period === '決算' ? '決算' : `C${l.period}`;
           return `
             <div class="log-item">
               <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
@@ -755,34 +847,34 @@
         logList.innerHTML = '<div style="color:#94a3b8;">まだ ろぐが ありません</div>';
       }
 
-      // パーティ画面（4人のドット絵を描画）
+      // パーティ画面（ピンチ・瀕死イラスト対応）
       document.getElementById('partyGrid').innerHTML = appData.party.map(p => {
         const j = JOBS.find(x => x.week === p.week);
-        const rankClass = p.rank === '絶好調' ? 'rank-good' : p.rank === '注意' ? 'rank-warn' : p.rank === 'ピンチ' ? 'rank-pinch' : 'rank-dead';
+        const rankClass = p.rank === '絶好調' ? 'rank-great' : p.rank === '好調' ? 'rank-good' : p.rank === 'ピンチ' ? 'rank-pinch' : 'rank-dead';
         return `
           <div class="rpg-box member-card ${rankClass}">
-            <div style="font-size:11px; color:#cbd5e1;">第${p.week}週 (${j.range})</div>
+            <div style="font-size:11px; color:#cbd5e1;">第${p.week}クール (${p.range})</div>
             <div style="font-size:13px;">${j.name}</div>
-            <div class="member-sprite"><canvas id="partyCanvas_${p.week}" width="68" height="68"></canvas></div>
-            <div class="rank-badge">${p.rank} (${p.hpRate}%)</div>
-            <div style="font-size:13px;">残 ¥${p.remainingHp.toLocaleString()}</div>
+            <div class="member-sprite"><canvas id="partyCanvas_${p.week}" width="72" height="72"></canvas></div>
+            <div class="rank-badge">${p.rank}</div>
+            <div style="font-size:12px;">残HP ¥${p.remainingHp.toLocaleString()}</div>
           </div>
         `;
       }).join('');
 
       appData.party.forEach(p => {
         const j = JOBS.find(x => x.week === p.week);
-        drawSpriteToCanvas(document.getElementById(`partyCanvas_${p.week}`), j.key, 0, j.icon);
+        drawCharByRank(document.getElementById(`partyCanvas_${p.week}`), j.key, p.rank, j.icon);
       });
 
       // 決算期間カード
       const sBox = document.getElementById('settlementBox');
       if (appData.settlementDays === 0) {
-        sBox.innerHTML = `⚖️ <strong>決算期間：なし</strong>（${appData.sheetName}は28日まで！）`;
+        sBox.innerHTML = `⚖️ <strong>決算期間：なし</strong>（今期は28日間！）`;
       } else {
         sBox.innerHTML = `
           <div style="font-size:13px; color:var(--gold); margin-bottom:4px;">
-            ⚖️ 決算期間：29日〜${appData.daysInMonth}日（${appData.settlementDays}日間）
+            ⚖️ 決算期間：${appData.settlement.range}（${appData.settlementDays}日間）
           </div>
           <div style="font-size:13px; display:flex; justify-content:space-between;">
             <span>支出: -¥${appData.settlement.expense.toLocaleString()}</span>
@@ -819,11 +911,12 @@
       drawSpriteToCanvas(document.getElementById('battleBossCanvas'), boss.key, 0, boss.icon);
 
       // 設定画面
-      document.getElementById('setMonthLabel').textContent = appData.sheetName;
+      document.getElementById('setMonthLabel').textContent = `${appData.sheetName}期`;
+      document.getElementById('setStartDay').value = appData.startDay;
       document.getElementById('setSalary').value = appData.salary;
-      document.getElementById('setFixed').value = appData.fixedCost;
       document.getElementById('setDiff').value = appData.difficulty;
       document.getElementById('setTarget').value = appData.targetSavings;
+      renderFixedItems(appData.fixedItems);
     }
 
     function renderStageAndHp(period) {
@@ -832,6 +925,7 @@
       const heroWrap = document.getElementById('heroSprite');
       const canvas = document.getElementById('homeHeroCanvas');
       const bar = document.getElementById('weekHpBar');
+      const pinchLine = document.getElementById('pinchLine');
       stage.className = 'stage';
       heroWrap.className = 'hero-sprite';
 
@@ -839,29 +933,42 @@
         stage.classList.add('state-settlement');
         const boss = BOSS_INFO[appData.difficulty] || BOSS_INFO.NORMAL;
         drawSpriteToCanvas(canvas, boss.key, 0, boss.icon);
-        document.getElementById('heroStatusText').textContent = `決算期間（29日〜${appData.daysInMonth}日）決戦前夜！`;
+        document.getElementById('heroStatusText').textContent = `決算期間（${appData.settlement.range}）決戦前夜！`;
         document.getElementById('weekHpLabel').textContent = 'こんげつの のこり総HP';
         document.getElementById('weekHpText').textContent = `¥${appData.remainingTotalHp.toLocaleString()} / ¥${appData.maxHp.toLocaleString()}`;
+
         const r = appData.maxHp > 0 ? Math.max(0, Math.min(100, appData.remainingTotalHp / appData.maxHp * 100)) : 0;
+        const pPos = appData.maxHp > 0 ? Math.max(0, Math.min(100, appData.targetSavings / appData.maxHp * 100)) : 0;
         bar.style.width = r + '%';
-        bar.style.backgroundColor = 'var(--gold)';
+        bar.style.backgroundColor = appData.remainingTotalHp >= appData.targetSavings ? 'var(--gold)' : 'var(--hp-dead)';
+        pinchLine.style.left = pPos + '%';
+        document.getElementById('pinchLineLabel').textContent = `▲ 赤線: 目標貯金ライン (¥${appData.targetSavings.toLocaleString()})`;
+        document.getElementById('spendableLeftLabel').textContent = `余剰: ¥${(appData.remainingTotalHp - appData.targetSavings).toLocaleString()}`;
         return;
       }
 
       const curParty = appData.party.find(p => p.week === period) || appData.party[0];
       const job = JOBS.find(j => j.week === curParty.week) || JOBS[0];
-      drawSpriteToCanvas(canvas, job.key, 0, job.icon);
+      drawCharByRank(canvas, job.key, curParty.rank, job.icon);
 
-      if (curParty.rank === 'ピンチ') stage.classList.add('state-pinch');
+      if (curParty.rank === 'ピンチ') { stage.classList.add('state-pinch'); heroWrap.classList.add('pinch'); }
       if (curParty.rank === '瀕死') { stage.classList.add('state-dead'); heroWrap.classList.add('dead'); }
 
-      document.getElementById('heroStatusText').textContent = `第${curParty.week}週 ${job.name}（${curParty.rank}）`;
-      document.getElementById('weekHpLabel').textContent = `第${curParty.week}週の HP (${job.range})`;
-      document.getElementById('weekHpText').textContent = `¥${curParty.remainingHp.toLocaleString()} / ¥${appData.weeklyBaseHp.toLocaleString()}`;
+      document.getElementById('heroStatusText').textContent = `第${curParty.week}クール ${job.name}（${curParty.rank}）`;
+      document.getElementById('weekHpLabel').textContent = `第${curParty.week}クール HP (${curParty.range})`;
+      document.getElementById('weekHpText').textContent = `¥${curParty.remainingHp.toLocaleString()} / ¥${appData.weeklyMaxHp.toLocaleString()}`;
 
       const clamped = Math.max(0, Math.min(100, curParty.hpRate));
+      const pinchPos = appData.weeklyMaxHp > 0 ? Math.max(0, Math.min(100, (appData.weeklyReserve / appData.weeklyMaxHp) * 100)) : 0;
       bar.style.width = clamped + '%';
-      bar.style.backgroundColor = clamped >= 50 ? 'var(--hp-green)' : clamped >= 20 ? 'var(--hp-yellow)' : 'var(--hp-red)';
+      bar.style.backgroundColor =
+        curParty.rank === '絶好調' ? 'var(--hp-great)' :
+        curParty.rank === '好調'   ? 'var(--hp-good)'  :
+        curParty.rank === 'ピンチ' ? 'var(--hp-pinch)' : 'var(--hp-dead)';
+      pinchLine.style.left = pinchPos + '%';
+
+      document.getElementById('pinchLineLabel').textContent = `▲ 赤線: ピンチライン (貯金余剰 ¥${appData.weeklyReserve.toLocaleString()})`;
+      document.getElementById('spendableLeftLabel').textContent = `使える残: ¥${curParty.spendableRemaining.toLocaleString()}`;
     }
 
     function renderCategories(selectedName) {
@@ -889,7 +996,6 @@
       setTimeout(() => el.remove(), 900);
     }
 
-    // 3コマ戦闘アニメーション付きオートバトル
     async function startAutoBattle() {
       if (!appData) return;
       const btn = document.getElementById('battleBtn');
@@ -902,16 +1008,16 @@
 
       btn.disabled = true;
       bossHp.style.width = '100%';
-      log.innerHTML = `▶ ${appData.sheetName}のボス ${boss.name} が あらわれた！<br>`;
+      log.innerHTML = `▶ ${appData.sheetName}期のボス ${boss.name} が あらわれた！<br>`;
       let currentBossPercent = 100;
 
       for (const p of appData.party) {
         const job = JOBS.find(j => j.week === p.week);
-        await drawSpriteToCanvas(heroCanvas, job.key, 0, job.icon);
+        await drawCharByRank(heroCanvas, job.key, p.rank, job.icon);
         await sleep(350);
 
         if (p.remainingHp > 0) {
-          log.innerHTML += `⚔️ ${job.name}の こうげき！<br>`;
+          log.innerHTML += `⚔️ ${job.name}（${p.rank}）の こうげき！<br>`;
           log.scrollTop = log.scrollHeight;
           await playAttackAnim(heroCanvas, job.key, job.icon);
 
@@ -927,7 +1033,6 @@
         await sleep(400);
       }
 
-      // ボスの反撃演出
       log.innerHTML += `🔥 ${boss.name}の もうこう！<br>`;
       log.scrollTop = log.scrollHeight;
       await playAttackAnim(bossCanvas, boss.key, boss.icon);
@@ -936,7 +1041,7 @@
 
       if (appData.isBossClear) {
         bossHp.style.width = '0%';
-        log.innerHTML += `<strong style="color:#4ade80;">🎉 ${boss.name}を たおした！ こんげつの ちょきん ¥${appData.remainingTotalHp.toLocaleString()} を EXPとして かくとく！</strong>`;
+        log.innerHTML += `<strong style="color:#4ade80;">🎉 ${boss.name}を たおした！ こんきの ちょきん ¥${appData.remainingTotalHp.toLocaleString()} を EXPとして かくとく！</strong>`;
       } else {
         log.innerHTML += `<strong style="color:#f87171;">💀 ぜんめつ してしまった… もくひょうまで あと ¥${(appData.targetSavings - appData.remainingTotalHp).toLocaleString()} たりなかった！</strong>`;
       }
@@ -951,11 +1056,11 @@
       btnEl.classList.add('active');
     }
 
-    function calcRank(rate) {
-      if (rate >= 50) return '絶好調';
-      if (rate >= 20) return '注意';
-      if (rate > 0) return 'ピンチ';
-      return '瀕死';
+    function calcRank(remainingHp, weeklyReserve, spendableRate) {
+      if (remainingHp <= 0) return '瀕死';
+      if (remainingHp < weeklyReserve) return 'ピンチ';
+      if (spendableRate >= 50) return '絶好調';
+      return '好調';
     }
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
     function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
